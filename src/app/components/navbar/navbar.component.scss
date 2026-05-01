@@ -1,0 +1,122 @@
+.grc-navbar {
+  background: #0f2540;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  padding: .65rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 16px rgba(0,0,0,.25);
+
+  .navbar-brand {
+    text-decoration: none;
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #00c2cb, #2a5080);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1rem;
+    }
+    .brand-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -.02em;
+      font-family: 'Inter', sans-serif;
+    }
+    .brand-accent {
+      color: #00c2cb;
+      margin-left: 2px;
+    }
+  }
+
+  .navbar-toggler {
+    border-color: rgba(255,255,255,.3);
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+  }
+
+  .nav-link {
+    color: rgba(255,255,255,.7) !important;
+    font-weight: 500;
+    font-size: .9rem;
+    padding: .45rem .9rem !important;
+    border-radius: 8px;
+    transition: all .2s;
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    white-space: nowrap;
+
+    &:hover {
+      color: #fff !important;
+      background: rgba(255,255,255,.1);
+    }
+
+    &.active {
+      color: #fff !important;
+      background: rgba(0,194,203,.18);
+
+      i { color: #00c2cb; }
+    }
+  }
+
+  /* Right-side user info */
+  .user-info {
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #00c2cb, #2a80b9);
+      color: #fff;
+      font-weight: 700;
+      font-size: .95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .user-name {
+      font-size: .88rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .role-badge {
+      font-size: .72rem;
+      font-weight: 600;
+      padding: .1rem .5rem;
+      border-radius: 50px;
+      letter-spacing: .03em;
+
+      &.role-superadmin { background: rgba(0,194,203,.2); color: #00e5ee; }
+      &.role-admin      { background: rgba(41,128,185,.25); color: #7ec8f0; }
+      &.role-user       { background: rgba(255,255,255,.12); color: rgba(255,255,255,.7); }
+    }
+  }
+
+  .btn-logout {
+    background: rgba(231,76,60,.15);
+    color: #e74c3c;
+    border: 1px solid rgba(231,76,60,.3);
+    padding: .4rem .9rem;
+    border-radius: 8px;
+    font-size: .85rem;
+    font-weight: 600;
+    transition: all .2s;
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    white-space: nowrap;
+
+    &:hover {
+      background: rgba(231,76,60,.3);
+      color: #ff6b6b;
+      border-color: rgba(231,76,60,.5);
+    }
+  }
+}

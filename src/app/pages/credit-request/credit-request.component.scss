@@ -1,0 +1,61 @@
+@import '../clients/clients.component.scss';
+
+.filters {
+  display: flex;
+  gap: .5rem;
+  overflow-x: auto;
+  padding-bottom: .5rem;
+
+  .filter-btn {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: .4rem 1rem;
+    border-radius: 50px;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all .2s;
+    white-space: nowrap;
+
+    &:hover { background: #e2e8f0; color: var(--text); }
+    &.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  }
+}
+
+.status-badge {
+  padding: .2rem .6rem;
+  border-radius: 50px;
+  font-size: .75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+
+  &.approved { background: rgba(39, 174, 96, 0.15); color: #27ae60; }
+  &.rejected { background: rgba(231, 76, 60, 0.15); color: #e74c3c; }
+  &.pending { background: rgba(243, 156, 18, 0.15); color: #f39c12; }
+  &.under_review { background: rgba(41, 128, 185, 0.15); color: #2980b9; }
+}
+
+.action-buttons {
+  display: flex;
+  gap: .4rem;
+
+  .btn-sm {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all .2s; background: none;
+
+    &.btn-success-outline { color: #27ae60; border-color: #27ae60; &:hover { background: #27ae60; color: #fff; } }
+    &.btn-danger-outline { color: #e74c3c; border-color: #e74c3c; &:hover { background: #e74c3c; color: #fff; } }
+    &.btn-info-outline { color: #2980b9; border-color: #2980b9; &:hover { background: #2980b9; color: #fff; } }
+  }
+}
+
+.text-truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

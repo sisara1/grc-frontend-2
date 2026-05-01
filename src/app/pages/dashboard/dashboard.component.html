@@ -1,0 +1,60 @@
+<div class="page-container">
+  <div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+      <h1>{{ greeting }}, {{ currentUser?.fullName }}!</h1>
+      <p>Here's what's happening in your GRC System today.</p>
+    </div>
+    <div class="header-actions">
+      <span class="role-pill role-{{ currentUser?.role }}">
+        <i class="bi bi-person-badge"></i> Logged in as {{ currentUser?.role | uppercase }}
+      </span>
+    </div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-3 delay-1 animate-fadeInUp" *ngFor="let s of stats">
+      <div class="stat-card">
+        <div class="stat-icon" [ngStyle]="{'background': s.bg, 'color': s.color}">
+          <i class="bi" [ngClass]="s.icon"></i>
+        </div>
+        <div>
+          <div class="stat-value" [ngStyle]="{'color': s.color}">{{ s.value }}</div>
+          <div class="stat-label">{{ s.label }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-8 delay-3 animate-fadeInUp">
+      <div class="grc-card p-4 h-100">
+        <h4 class="mb-4">System Activity</h4>
+        <div class="activity-feed">
+          <div class="activity-item" *ngFor="let item of recentActivity">
+            <div class="activity-icon" [ngStyle]="{'background': item.color + '20', 'color': item.color}">
+              <i class="bi" [ngClass]="item.icon"></i>
+            </div>
+            <div class="activity-content">
+              <div class="activity-text">{{ item.text }}</div>
+              <div class="activity-time">{{ item.time }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 delay-4 animate-fadeInUp">
+      <div class="grc-card p-4 h-100 quick-actions">
+        <h4 class="mb-4">Quick Actions</h4>
+        <a routerLink="/credit-request" class="action-btn">
+          <i class="bi bi-plus-circle"></i> New Credit Request
+        </a>
+        <a *ngIf="isAdmin" routerLink="/clients" class="action-btn">
+          <i class="bi bi-person-plus"></i> Add Client
+        </a>
+        <a *ngIf="isAdmin" routerLink="/tracking" class="action-btn">
+          <i class="bi bi-list-check"></i> View Tracking
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

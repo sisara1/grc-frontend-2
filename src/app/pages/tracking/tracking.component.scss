@@ -1,0 +1,60 @@
+@import '../credit-request/credit-request.component.scss';
+
+.view-toggles {
+  display: flex; background: var(--bg); border-radius: var(--radius); padding: .25rem; border: 1px solid var(--border);
+  .toggle-btn {
+    border: none; background: transparent; padding: .4rem 1rem; border-radius: 6px; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all .2s;
+    &.active { background: #fff; color: var(--primary); box-shadow: var(--shadow-sm); }
+    i { margin-right: .4rem; }
+  }
+}
+
+.priority-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px;
+  &.critical { background: #e74c3c; } &.high { background: #e67e22; } &.medium { background: #f1c40f; } &.low { background: #3498db; }
+}
+
+.progress-wrapper {
+  display: flex; align-items: center; gap: .5rem;
+  .progress-bar-bg { flex-grow: 1; height: 6px; background: var(--border); border-radius: 10px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--primary); transition: width .3s ease;
+    &.completed { background: #27ae60; } &.blocked { background: #e74c3c; }
+  }
+  .progress-text { font-size: .8rem; font-weight: 600; width: 35px; text-align: right; }
+}
+
+.btn-update {
+  background: var(--bg); border: 1px solid var(--border); padding: .3rem .8rem; border-radius: 6px; font-size: .8rem; font-weight: 600; cursor: pointer; transition: all .2s;
+  &:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+}
+
+/* Kanban */
+.kanban-board {
+  display: flex; gap: 1.25rem; overflow-x: auto; padding-bottom: 1rem; min-height: 500px;
+}
+
+.kanban-column {
+  flex: 0 0 300px; background: rgba(15,37,64,.03); border-radius: var(--radius-lg); padding: 1rem; border: 1px solid var(--border);
+  display: flex; flex-direction: column;
+}
+
+.column-header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: .5rem; border-bottom: 2px solid var(--border);
+  h5 { margin: 0; font-size: .95rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; }
+  .count { background: var(--bg-card); padding: .1rem .5rem; border-radius: 50px; font-size: .8rem; font-weight: 700; border: 1px solid var(--border); }
+}
+
+.kanban-card {
+  background: var(--bg-card); border-radius: var(--radius); padding: 1rem; margin-bottom: 1rem; box-shadow: 0 2px 5px rgba(0,0,0,.05); border: 1px solid var(--border); transition: transform .2s, box-shadow .2s; cursor: grab;
+  &:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: .5rem; }
+  .priority-tag { font-size: .65rem; text-transform: uppercase; font-weight: 700; padding: .1rem .4rem; border-radius: 4px;
+    &.critical { background: #fdf3f2; color: #e74c3c; } &.high { background: #fdf8e9; color: #e67e22; } &.medium { background: #fef9e7; color: #f1c40f; } &.low { background: #ebf5fb; color: #3498db; }
+  }
+  .client-name { font-size: .8rem; color: var(--text-muted); font-weight: 500; }
+  .request-type { font-size: .95rem; font-weight: 700; margin: 0; color: var(--text); }
+  .card-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: .75rem; border-top: 1px dashed var(--border); padding-top: .75rem; }
+  .assignee { font-size: .8rem; color: var(--text-muted); i { margin-right: .2rem; } }
+  .btn-sm-update { background: none; border: none; color: var(--primary); cursor: pointer; padding: .2rem; border-radius: 4px; &:hover { background: var(--bg); } }
+}

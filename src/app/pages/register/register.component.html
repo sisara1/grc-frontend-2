@@ -1,0 +1,60 @@
+<div class="auth-container">
+  <div class="auth-card animate-fadeInUp">
+    <div class="auth-header">
+      <h2>Create Account</h2>
+      <p>Register for the GRC System</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="grc-form-group">
+        <label>Full Name</label>
+        <input type="text" formControlName="fullName" class="grc-input" placeholder="e.g. John Doe"
+               [ngClass]="{'is-invalid': f['fullName'].touched && f['fullName'].invalid}">
+        <div *ngIf="f['fullName'].touched && f['fullName'].errors" class="invalid-feedback">Required</div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 grc-form-group">
+          <label>Username</label>
+          <input type="text" formControlName="username" class="grc-input" placeholder="john_doe"
+                 [ngClass]="{'is-invalid': f['username'].touched && f['username'].invalid}">
+          <div *ngIf="f['username'].touched && f['username'].errors" class="invalid-feedback">Required / Alphanumeric</div>
+        </div>
+
+        <div class="col-md-6 grc-form-group">
+          <label>Email Address</label>
+          <input type="email" formControlName="email" class="grc-input" placeholder="john@example.com"
+                 [ngClass]="{'is-invalid': f['email'].touched && f['email'].invalid}">
+          <div *ngIf="f['email'].touched && f['email'].errors" class="invalid-feedback">Valid email required</div>
+        </div>
+      </div>
+
+      <div class="grc-form-group">
+        <label>Password</label>
+        <input type="password" formControlName="password" class="grc-input" placeholder="Minimum 6 chars, 1 uppercase, 1 number"
+               [ngClass]="{'is-invalid': f['password'].touched && f['password'].invalid}">
+        <div *ngIf="f['password'].touched && f['password'].errors" class="invalid-feedback">
+           Requirements: Min 6 characters, 1 uppercase, 1 number.
+        </div>
+      </div>
+
+      <div class="grc-form-group">
+        <label>Confirm Password</label>
+        <input type="password" formControlName="confirmPassword" class="grc-input" placeholder="Re-enter password"
+               [ngClass]="{'is-invalid': (f['confirmPassword'].touched && f['confirmPassword'].invalid) || (form.errors?.['mismatch'] && f['confirmPassword'].touched)}">
+        <div *ngIf="form.errors?.['mismatch'] && f['confirmPassword'].touched" class="invalid-feedback">
+          Passwords do not match
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary-grc w-100 mt-3" [disabled]="loading">
+        <span *ngIf="!loading">Register</span>
+        <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+      </button>
+
+      <div class="auth-footer">
+        Already have an account? <a routerLink="/login">Sign in</a>
+      </div>
+    </form>
+  </div>
+</div>

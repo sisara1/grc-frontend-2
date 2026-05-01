@@ -1,0 +1,27 @@
+@import '../login/login.component.scss';
+
+.auth-card {
+  max-width: 550px;
+}
+
+.auth-header {
+  h2 { font-size: 1.6rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 0.5rem; }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -.75rem;
+  margin-left: -.75rem;
+}
+
+.col-md-6 {
+  flex: 0 0 50%;
+  max-width: 50%;
+  padding-right: .75rem;
+  padding-left: .75rem;
+}
+
+.mt-3 {
+  margin-top: 1rem !important;
+}

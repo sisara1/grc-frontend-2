@@ -1,0 +1,100 @@
+<div class="page-container">
+  <div class="page-header d-flex justify-content-between align-items-center animate-slideIn">
+    <div>
+      <h1>User Management</h1>
+      <p>SuperAdmin portal to manage system users and roles.</p>
+    </div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-3 animate-fadeInUp delay-1">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#eaf0f8; color:#1a3a5c"><i class="bi bi-people-fill"></i></div>
+        <div>
+          <div class="stat-value" style="color:#1a3a5c">{{ counts.total }}</div>
+          <div class="stat-label">Total Users</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 animate-fadeInUp delay-2">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(0,194,203,.15); color:#00a8b0"><i class="bi bi-shield-lock-fill"></i></div>
+        <div>
+          <div class="stat-value" style="color:#00a8b0">{{ counts.superadmin }}</div>
+          <div class="stat-label">SuperAdmins</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 animate-fadeInUp delay-3">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(41,128,185,.15); color:#2980b9"><i class="bi bi-person-badge-fill"></i></div>
+        <div>
+          <div class="stat-value" style="color:#2980b9">{{ counts.admin }}</div>
+          <div class="stat-label">Admins</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 animate-fadeInUp delay-4">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(108,122,141,.15); color:#6c7a8d"><i class="bi bi-person-fill"></i></div>
+        <div>
+          <div class="stat-value" style="color:#6c7a8d">{{ counts.user }}</div>
+          <div class="stat-label">Users</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grc-card p-4 animate-fadeInUp delay-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+      <div class="input-icon-wrapper w-50">
+        <i class="bi bi-search input-icon"></i>
+        <input type="text" class="grc-input" placeholder="Search users by name, username, or email..."
+               [(ngModel)]="searchTerm" (ngModelChange)="applyFilter()">
+      </div>
+      <div class="filters pb-0">
+        <button class="filter-btn" [class.active]="filterRole === 'all'" (click)="setFilter('all')">All Roles</button>
+        <button class="filter-btn" [class.active]="filterRole === 'superadmin'" (click)="setFilter('superadmin')">SuperAdmin</button>
+        <button class="filter-btn" [class.active]="filterRole === 'admin'" (click)="setFilter('admin')">Admin</button>
+        <button class="filter-btn" [class.active]="filterRole === 'user'" (click)="setFilter('user')">User</button>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="grc-table">
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Joined</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of filteredUsers">
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <div class="avatar-sm">{{ u.fullName.charAt(0) | uppercase }}</div>
+                <div>
+                  <strong>{{ u.fullName }}</strong><br>
+                  <small class="text-muted">&#64;{{ u.username }}</small>
+                </div>
+              </div>
+            </td>
+            <td>{{ u.email }}</td>
+            <td><span class="role-pill role-{{ u.role }}">{{ u.role | titlecase }}</span></td>
+            <td>{{ u.createdAt | date:'mediumDate' }}</td>
+            <td>
+              <div class="action-buttons" *ngIf="u.role !== 'superadmin'">
+                <button class="btn-sm btn-info-outline" title="Change Role" (click)="changeRole(u)"><i class="bi bi-person-gear"></i></button>
+                <button class="btn-sm btn-danger-outline" title="Delete User" (click)="deleteUser(u)"><i class="bi bi-trash"></i></button>
+              </div>
+              <span *ngIf="u.role === 'superadmin'" class="text-muted"><small><i>Protected</i></small></span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

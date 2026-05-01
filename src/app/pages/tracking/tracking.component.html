@@ -1,0 +1,85 @@
+<div class="page-container">
+  <div class="page-header d-flex justify-content-between align-items-center animate-slideIn">
+    <div>
+      <h1>Process Tracking</h1>
+      <p>Monitor ongoing compliance and review workflows.</p>
+    </div>
+    <div class="view-toggles">
+      <button class="toggle-btn" [class.active]="viewMode === 'list'" (click)="setView('list')"><i class="bi bi-list-ul"></i> List</button>
+      <button class="toggle-btn" [class.active]="viewMode === 'kanban'" (click)="setView('kanban')"><i class="bi bi-kanban"></i> Kanban</button>
+    </div>
+  </div>
+
+  <div class="filters mb-4 animate-fadeInUp">
+    <button class="filter-btn" [class.active]="filterPriority === 'all'" (click)="filterBy('all')">All Priorities</button>
+    <button class="filter-btn" [class.active]="filterPriority === 'critical'" (click)="filterBy('critical')">Critical</button>
+    <button class="filter-btn" [class.active]="filterPriority === 'high'" (click)="filterBy('high')">High</button>
+    <button class="filter-btn" [class.active]="filterPriority === 'medium'" (click)="filterBy('medium')">Medium</button>
+    <button class="filter-btn" [class.active]="filterPriority === 'low'" (click)="filterBy('low')">Low</button>
+  </div>
+
+  <!-- List View -->
+  <div class="grc-card p-4 animate-fadeIn" *ngIf="viewMode === 'list'">
+    <div class="table-responsive">
+      <table class="grc-table">
+        <thead>
+          <tr>
+            <th>Client</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Priority</th>
+            <th>Progress</th>
+            <th>Due Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of filteredItems">
+            <td><strong>{{ item.clientName }}</strong></td>
+            <td>{{ item.requestType }}</td>
+            <td><span class="status-badge" [ngClass]="item.status">{{ item.status | titlecase | slice:0:10 }}</span></td>
+            <td><span class="priority-dot" [ngClass]="item.priority"></span> {{ item.priority | titlecase }}</td>
+            <td>
+              <div class="progress-wrapper">
+                <div class="progress-bar-bg">
+                  <div class="progress-fill" [style.width]="item.progress + '%'" [ngClass]="item.status"></div>
+                </div>
+                <span class="progress-text">{{ item.progress }}%</span>
+              </div>
+            </td>
+            <td>{{ item.dueDate | date:'shortDate' }}</td>
+            <td>
+              <button class="btn-update" (click)="updateItem(item)">Update</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Kanban View -->
+  <div class="kanban-board animate-fadeIn" *ngIf="viewMode === 'kanban'">
+    <div class="kanban-column" *ngFor="let status of ['initiated', 'in_progress', 'awaiting_docs', 'completed', 'blocked']">
+      <div class="column-header">
+        <h5>{{ status | titlecase | slice:0:15 }}</h5>
+        <span class="count">{{ getStatusGroups()[status].length }}</span>
+      </div>
+      <div class="column-body">
+        <div class="kanban-card" *ngFor="let item of getStatusGroups()[status]">
+          <div class="card-top">
+            <span class="priority-tag" [ngClass]="item.priority">{{ item.priority }}</span>
+            <span class="client-name">{{ item.clientName }}</span>
+          </div>
+          <h6 class="request-type">{{ item.requestType }}</h6>
+          <div class="progress-wrapper mt-2 mb-2">
+            <div class="progress-bar-bg"><div class="progress-fill" [style.width]="item.progress + '%'"></div></div>
+          </div>
+          <div class="card-bottom">
+            <div class="assignee"><i class="bi bi-person"></i> {{ item.assignedTo }}</div>
+            <button class="btn-sm-update" (click)="updateItem(item)"><i class="bi bi-pencil"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
